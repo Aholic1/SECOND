@@ -1,0 +1,15 @@
+== Q1:Q1_direct_gpu6
+questions with QR dumps: 120
+  -2 -> -1: AUC target>non-target 0.640 (n=22) | same-image cross-question r 0.866 (pairs=300) | targets: 9/56 lose any, 1/56 lose >50%
+  -1 ->  0: AUC target>non-target 0.775 (n=30) | same-image cross-question r 0.417 (pairs=300) | targets: 10/56 lose any, 1/56 lose >50%
+   0 ->  1: AUC target>non-target 0.855 (n=45) | same-image cross-question r 0.246 (pairs=300) | targets: 13/56 lose any, 1/56 lose >50%
+== Q2:Q2_relative_gpu7
+questions with QR dumps: 120
+  -2 -> -1: AUC target>non-target 0.580 (n=22) | same-image cross-question r 0.843 (pairs=300) | targets: 8/56 lose any, 0/56 lose >50%
+  -1 ->  0: AUC target>non-target 0.760 (n=30) | same-image cross-question r 0.327 (pairs=300) | targets: 13/56 lose any, 0/56 lose >50%
+   0 ->  1: AUC target>non-target 0.864 (n=46) | same-image cross-question r 0.182 (pairs=300) | targets: 18/56 lose any, 0/56 lose >50%
+== Q3:Q3_relmin1_gpu5
+questions with QR dumps: 120
+  -2 -> -1: AUC target>non-target n/a | same-image cross-question r n/a | targets: 0/56 lose any, 0/56 lose >50%
+  -1 ->  0: AUC target>non-target 0.760 (n=30) | same-image cross-question r 0.329 (pairs=300) | targets: 12/56 lose any, 0/56 lose >50%
+   0 ->  1: AUC target>non-target 0.869 (n=46) | same-image cross-question r 0.185 (pairs=300) | targets: 15/56 lose any, 0/56 lose >50%

@@ -16,6 +16,7 @@ from llava.model.llava_arch import LlavaMetaModel, LlavaMetaForCausalLM
 from llava.model.language_model.llava_llama import LlavaConfig, LlavaLlamaModel, LlavaLlamaForCausalLM
 
 from lmms_eval.recursion_utils import *
+from lmms_eval import second_qr  # QR_SELECTION_HOOK
 from lmms_eval.second_audit import (
     applied_selection_mask,
     binary_logit_record,
@@ -260,6 +261,16 @@ class LlavaLlamaForRecursion(LlavaLlamaForCausalLM):
         if self.use_noised_for_contrastive:
             noised_images = add_diffusion_noise(images, 500)
 
+        # QR_SELECTION_HOOK: configuration, padding geometry, generic prompt
+        qr_cfg = second_qr.QRConfig.from_env()
+        qr_pad_mask = dict(getattr(self, "pad_mask", None) or {})
+        qr_prompt_len = input_ids.shape[1]
+        qr_generic_ids = None
+        if qr_cfg.needs_generic:
+            qr_generic_ids = tokenizer_image_token(
+                second_qr.build_generic_prompt(question_input[0]), tokenizer, return_tensors="pt"
+            ).unsqueeze(0).to(input_ids.device)
+
         self.reset_image_mask() 
         final_token = []
         deferred_audit = None
@@ -393,6 +404,47 @@ class LlavaLlamaForRecursion(LlavaLlamaForCausalLM):
                     select_token=None,
                 )
 
+                # QR_SELECTION_HOOK: must run before the selector below writes the next stage's mask
+                qr_active = qr_cfg.enabled and self.attention_thresholding_type == "attn_topk"
+                if qr_active:
+                    qr_layout = second_qr.stage_layout(
+                        self, tokenizer, question_input[0], self.stages, stage, self.image_mask,
+                        seq_len=cont["attentions"][0][0].shape[-1], n_text_ids=input_ids.shape[1],
+                    )
+                    qr_q = second_qr.answer_token_attention(cont, qr_cfg.layers)
+                    qr_g = None
+                    if qr_cfg.needs_generic and stage >= qr_cfg.min_source_stage:
+                        qr_ids = torch.cat([qr_generic_ids, input_ids[:, qr_prompt_len:]], dim=-1)
+                        qr_out = self.generate(
+                            qr_ids,
+                            attention_mask=None if attention_mask is None else torch.ones(
+                                qr_ids.shape, dtype=attention_mask.dtype, device=attention_mask.device
+                            ),
+                            pad_token_id=pad_token_ids,
+                            images=images,
+                            image_sizes=gen_kwargs["image_sizes"],
+                            do_sample=True if gen_kwargs["temperature"] > 0 else False,
+                            temperature=gen_kwargs["temperature"],
+                            top_p=gen_kwargs["top_p"],
+                            num_beams=gen_kwargs["num_beams"],
+                            max_new_tokens=1,
+                            generation_type=self.generation_type,
+                            return_dict_in_generate=True,
+                            output_attentions=True,
+                            output_scores=True,
+                            downsampled_images=downsampled_images,
+                            image_mask=self.image_mask,
+                            audit_mask_trace=None,
+                            audit_provenance_trace=None,
+                            audit_forward_stage=stage,
+                        )
+                        second_qr.stage_layout(
+                            self, tokenizer, question_input[0], self.stages, stage, self.image_mask,
+                            seq_len=qr_out["attentions"][0][0].shape[-1], n_text_ids=qr_ids.shape[1],
+                        )
+                        qr_g = second_qr.answer_token_attention(qr_out, qr_cfg.layers)
+                        del qr_out
+
                 if self.attention_thresholding_type == "layer_mean":
                     self.image_mask[stage + 1] = layer_mean_based_recursion(
                         attn=ret_attn,
@@ -420,10 +472,16 @@ class LlavaLlamaForRecursion(LlavaLlamaForCausalLM):
                         base_top_k=self.attention_threshold[idx_stage],
                         image_mask=self.image_mask[target_stage],
                     )
+                    selected_mask = proposed_mask
+                    if qr_active:  # QR_SELECTION_HOOK
+                        selected_mask, qr_diag = second_qr.qr_transition(
+                            qr_cfg, qr_layout, qr_q, qr_g, calculated_threshold, qr_pad_mask, proposed_mask
+                        )
+                        second_qr.dump_transition(qr_cfg, audit_sample_id, token_idx, stage, target_stage, qr_diag)
                     if audit_condition is None:
-                        self.image_mask[target_stage] = proposed_mask
+                        self.image_mask[target_stage] = selected_mask
                     else:
-                        applied_mask = applied_selection_mask(audit_condition, proposed_mask)
+                        applied_mask = applied_selection_mask(audit_condition, selected_mask)
                         # STEP6_MASK_INTERVENTION
                         from lmms_eval.second_intervention import intervene_mask
                         applied_mask = intervene_mask(applied_mask, audit_sample_id, token_idx, target_stage, audit_condition)

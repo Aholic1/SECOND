@@ -1,0 +1,71 @@
+== F1
+GT=yes questions with target bbox and C prediction: 1355
+C accuracy 0.8959  D accuracy 0.9018
+
+== By target-drop dose (max fraction of target cells dropped at any transition)
+  none dropped                 n=  924  C acc=0.870  D acc=0.876  degraded=  6  corrected= 11  degraded/n=0.0065  McNemar p=0.332
+  0 < dropped <= 25%           n=  407  C acc=0.961  D acc=0.966  degraded=  0  corrected=  2  degraded/n=0.0000  McNemar p=0.5
+  25% < dropped <= 50%         n=   16  C acc=0.812  D acc=0.875  degraded=  0  corrected=  1  degraded/n=0.0000  McNemar p=1
+  dropped > 50%                n=    8  C acc=0.750  D acc=0.750  degraded=  0  corrected=  0  degraded/n=0.0000  McNemar p=1
+
+== Target dropped vs not, within target size (controls the size confound)
+ size=small
+  target partly dropped        n=   45  C acc=0.844  D acc=0.867  degraded=  0  corrected=  1  degraded/n=0.0000  McNemar p=1
+  target fully kept            n=  708  C acc=0.843  D acc=0.852  degraded=  5  corrected= 11  degraded/n=0.0071  McNemar p=0.21
+    one-sided Fisher (dropped group degrades more): p=1
+ size=medium
+  target partly dropped        n=  124  C acc=0.952  D acc=0.960  degraded=  0  corrected=  1  degraded/n=0.0000  McNemar p=1
+  target fully kept            n=  172  C acc=0.959  D acc=0.953  degraded=  1  corrected=  0  degraded/n=0.0058  McNemar p=1
+    one-sided Fisher (dropped group degrades more): p=1
+ size=large
+  target partly dropped        n=  262  C acc=0.969  D acc=0.973  degraded=  0  corrected=  1  degraded/n=0.0000  McNemar p=1
+  target fully kept            n=   44  C acc=0.955  D acc=0.955  degraded=  0  corrected=  0  degraded/n=0.0000  McNemar p=1
+    one-sided Fisher (dropped group degrades more): p=1
+
+== Degraded questions (C right, D wrong): where are they?
+  0 of 6 degraded positives had target cells dropped; base rate of target drop among all positives = 0.318 (expected under no association: 1.9)
+    qid  1043  size=small   target dropped=0.00  D stage-1 margin=-0.609
+    qid  1057  size=small   target dropped=0.00  D stage-1 margin=-0.812
+    qid  1277  size=small   target dropped=0.00  D stage-1 margin=-0.656
+    qid  1919  size=medium  target dropped=0.00  D stage-1 margin=-1.609
+    qid   265  size=small   target dropped=0.00  D stage-1 margin=-0.453
+    qid   311  size=small   target dropped=0.00  D stage-1 margin=-1.219
+
+Caveat: Step 5 showed about half of C/D flips do not reproduce on rerun; treat single flips as noisy.
+== F2
+GT=yes questions with target bbox and C prediction: 1355
+C accuracy 0.8959  D accuracy 0.9026
+
+== By target-drop dose (max fraction of target cells dropped at any transition)
+  none dropped                 n=  824  C acc=0.875  D acc=0.881  degraded=  8  corrected= 13  degraded/n=0.0097  McNemar p=0.383
+  0 < dropped <= 25%           n=  484  C acc=0.938  D acc=0.944  degraded=  1  corrected=  4  degraded/n=0.0021  McNemar p=0.375
+  25% < dropped <= 50%         n=   37  C acc=0.919  D acc=0.946  degraded=  0  corrected=  1  degraded/n=0.0000  McNemar p=1
+  dropped > 50%                n=   10  C acc=0.500  D acc=0.500  degraded=  0  corrected=  0  degraded/n=0.0000  McNemar p=1
+
+== Target dropped vs not, within target size (controls the size confound)
+ size=small
+  target partly dropped        n=   74  C acc=0.743  D acc=0.784  degraded=  0  corrected=  3  degraded/n=0.0000  McNemar p=0.25
+  target fully kept            n=  679  C acc=0.854  D acc=0.862  degraded=  8  corrected= 13  degraded/n=0.0118  McNemar p=0.383
+    one-sided Fisher (dropped group degrades more): p=1
+ size=medium
+  target partly dropped        n=  157  C acc=0.943  D acc=0.943  degraded=  1  corrected=  1  degraded/n=0.0064  McNemar p=1
+  target fully kept            n=  139  C acc=0.971  D acc=0.971  degraded=  0  corrected=  0  degraded/n=0.0000  McNemar p=1
+    one-sided Fisher (dropped group degrades more): p=0.53
+ size=large
+  target partly dropped        n=  300  C acc=0.967  D acc=0.970  degraded=  0  corrected=  1  degraded/n=0.0000  McNemar p=1
+  target fully kept            n=    6  C acc=1.000  D acc=1.000  degraded=  0  corrected=  0  degraded/n=0.0000  McNemar p=1
+    one-sided Fisher (dropped group degrades more): p=1
+
+== Degraded questions (C right, D wrong): where are they?
+  1 of 9 degraded positives had target cells dropped; base rate of target drop among all positives = 0.392 (expected under no association: 3.5)
+    qid  1919  size=medium  target dropped=0.08  D stage-1 margin=-1.516
+    qid  1043  size=small   target dropped=0.00  D stage-1 margin=-1.031
+    qid  1057  size=small   target dropped=0.00  D stage-1 margin=-1.359
+    qid  1143  size=small   target dropped=0.00  D stage-1 margin=-1.047
+    qid  1301  size=small   target dropped=0.00  D stage-1 margin=-1.375
+    qid  2061  size=small   target dropped=0.00  D stage-1 margin=-0.500
+    qid   265  size=small   target dropped=0.00  D stage-1 margin=-0.422
+    qid   311  size=small   target dropped=0.00  D stage-1 margin=-1.203
+    qid   823  size=small   target dropped=0.00  D stage-1 margin=-0.641
+
+Caveat: Step 5 showed about half of C/D flips do not reproduce on rerun; treat single flips as noisy.

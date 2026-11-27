@@ -1,0 +1,41 @@
+== R
+GT=yes questions with target bbox and C prediction: 1355
+C accuracy 0.8959  D accuracy 0.8989
+
+== By target-drop dose (max fraction of target cells dropped at any transition)
+  none dropped                 n=  310  C acc=0.819  D acc=0.829  degraded=  4  corrected=  7  degraded/n=0.0129  McNemar p=0.549
+  0 < dropped <= 25%           n=  824  C acc=0.939  D acc=0.944  degraded=  3  corrected=  7  degraded/n=0.0036  McNemar p=0.344
+  25% < dropped <= 50%         n=  156  C acc=0.878  D acc=0.891  degraded=  2  corrected=  4  degraded/n=0.0128  McNemar p=0.688
+  dropped > 50%                n=   65  C acc=0.754  D acc=0.677  degraded=  6  corrected=  1  degraded/n=0.0923  McNemar p=0.125
+
+== Target dropped vs not, within target size (controls the size confound)
+ size=small
+  target partly dropped        n=  448  C acc=0.862  D acc=0.862  degraded= 10  corrected= 10  degraded/n=0.0223  McNemar p=1
+  target fully kept            n=  305  C acc=0.816  D acc=0.826  degraded=  4  corrected=  7  degraded/n=0.0131  McNemar p=0.549
+    one-sided Fisher (dropped group degrades more): p=0.264
+ size=medium
+  target partly dropped        n=  291  C acc=0.955  D acc=0.952  degraded=  1  corrected=  0  degraded/n=0.0034  McNemar p=1
+  target fully kept            n=    5  C acc=1.000  D acc=1.000  degraded=  0  corrected=  0  degraded/n=0.0000  McNemar p=1
+    one-sided Fisher (dropped group degrades more): p=0.983
+ size=large
+  target partly dropped        n=  306  C acc=0.967  D acc=0.974  degraded=  0  corrected=  2  degraded/n=0.0000  McNemar p=0.5
+
+== Degraded questions (C right, D wrong): where are they?
+  11 of 15 degraded positives had target cells dropped; base rate of target drop among all positives = 0.771 (expected under no association: 11.6)
+    qid  2597  size=small   target dropped=1.00  D stage-1 margin=-1.625
+    qid   311  size=small   target dropped=1.00  D stage-1 margin=-1.094
+    qid   883  size=small   target dropped=1.00  D stage-1 margin=-3.578
+    qid   653  size=small   target dropped=0.88  D stage-1 margin=-0.562
+    qid  1173  size=small   target dropped=0.71  D stage-1 margin=-0.938
+    qid  1423  size=small   target dropped=0.67  D stage-1 margin=-1.297
+    qid  1201  size=small   target dropped=0.44  D stage-1 margin=-1.062
+    qid  1961  size=small   target dropped=0.27  D stage-1 margin=-0.578
+    qid  1025  size=small   target dropped=0.13  D stage-1 margin=-0.250
+    qid   527  size=small   target dropped=0.04  D stage-1 margin=-1.156
+    qid  1919  size=medium  target dropped=0.04  D stage-1 margin=-1.406
+    qid  1057  size=small   target dropped=0.00  D stage-1 margin=-0.703
+    qid  2101  size=small   target dropped=0.00  D stage-1 margin=-0.797
+    qid  2695  size=small   target dropped=0.00  D stage-1 margin=-0.250
+    qid   457  size=small   target dropped=0.00  D stage-1 margin=-0.500
+
+Caveat: Step 5 showed about half of C/D flips do not reproduce on rerun; treat single flips as noisy.

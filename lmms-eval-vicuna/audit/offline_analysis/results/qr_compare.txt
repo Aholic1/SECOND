@@ -1,0 +1,55 @@
+loaded P1: 120 questions, processes {'rank_0': 120}
+loaded Q0: 120 questions, processes {'rank_0': 120}
+loaded Q1: 120 questions, processes {'rank_0': 120}
+loaded Q2: 120 questions, processes {'rank_0': 120}
+loaded Q3: 120 questions, processes {'rank_0': 120}
+
+[A] Inside each run: same image, different questions  (r/rho near 1 = question does not matter)
+  P1:
+    same process, no-no                      n=  60  -2: r=1.000 rho=0.995 | -1: r=0.979 rho=0.982 |  0: r=0.975 rho=0.967 | IoU(0->1)=0.853
+    same process, yes-no                     n= 180  -2: r=1.000 rho=0.991 | -1: r=0.958 rho=0.958 |  0: r=0.961 rho=0.938 | IoU(0->1)=0.707
+    same process, yes-yes                    n=  60  -2: r=1.000 rho=0.988 | -1: r=0.955 rho=0.965 |  0: r=0.956 rho=0.939 | IoU(0->1)=0.726
+  Q0:
+    same process, no-no                      n=  60  -2: r=1.000 rho=0.995 | -1: r=0.979 rho=0.982 |  0: r=0.975 rho=0.967 | IoU(0->1)=0.853
+    same process, yes-no                     n= 180  -2: r=1.000 rho=0.991 | -1: r=0.958 rho=0.958 |  0: r=0.961 rho=0.938 | IoU(0->1)=0.707
+    same process, yes-yes                    n=  60  -2: r=1.000 rho=0.988 | -1: r=0.955 rho=0.965 |  0: r=0.956 rho=0.939 | IoU(0->1)=0.726
+  Q1:
+    same process, no-no                      n=  60  -2: r=1.000 rho=0.995 | -1: r=0.953 rho=0.932 |  0: r=0.969 rho=0.880 | IoU(0->1)=0.395
+    same process, yes-no                     n= 180  -2: r=1.000 rho=0.991 | -1: r=0.972 rho=0.921 |  0: r=0.958 rho=0.853 | IoU(0->1)=0.328
+    same process, yes-yes                    n=  60  -2: r=1.000 rho=0.988 | -1: r=0.991 rho=0.928 |  0: r=0.966 rho=0.863 | IoU(0->1)=0.393
+  Q2:
+    same process, no-no                      n=  60  -2: r=1.000 rho=0.995 | -1: r=0.998 rho=0.922 |  0: r=0.984 rho=0.875 | IoU(0->1)=0.464
+    same process, yes-no                     n= 180  -2: r=1.000 rho=0.991 | -1: r=0.976 rho=0.903 |  0: r=0.976 rho=0.829 | IoU(0->1)=0.361
+    same process, yes-yes                    n=  60  -2: r=1.000 rho=0.988 | -1: r=0.977 rho=0.909 |  0: r=0.982 rho=0.833 | IoU(0->1)=0.396
+  Q3:
+    same process, no-no                      n=  60  -2: r=1.000 rho=0.995 | -1: r=1.000 rho=0.983 |  0: r=0.998 rho=0.915 | IoU(0->1)=0.482
+    same process, yes-no                     n= 180  -2: r=1.000 rho=0.991 | -1: r=0.998 rho=0.967 |  0: r=0.986 rho=0.873 | IoU(0->1)=0.350
+    same process, yes-yes                    n=  60  -2: r=1.000 rho=0.988 | -1: r=0.998 rho=0.974 |  0: r=0.987 rho=0.878 | IoU(0->1)=0.390
+
+[B] Between runs: the SAME question  (near 1 = reproducible; near 0 = depends on run/process)
+  P1 vs Q0:
+    P1:rank_0 vs Q0:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=1.000 rho=1.000 |  0: r=1.000 rho=1.000 | IoU(0->1)=1.000
+  P1 vs Q1:
+    P1:rank_0 vs Q1:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.899 rho=0.926 |  0: r=0.890 rho=0.860 | IoU(0->1)=0.066
+  P1 vs Q2:
+    P1:rank_0 vs Q2:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.917 rho=0.883 |  0: r=0.936 rho=0.810 | IoU(0->1)=0.028
+  P1 vs Q3:
+    P1:rank_0 vs Q3:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.929 rho=0.962 |  0: r=0.942 rho=0.861 | IoU(0->1)=0.023
+  Q0 vs Q1:
+    Q0:rank_0 vs Q1:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.899 rho=0.926 |  0: r=0.890 rho=0.860 | IoU(0->1)=0.066
+  Q0 vs Q2:
+    Q0:rank_0 vs Q2:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.917 rho=0.883 |  0: r=0.936 rho=0.810 | IoU(0->1)=0.028
+  Q0 vs Q3:
+    Q0:rank_0 vs Q3:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.929 rho=0.962 |  0: r=0.942 rho=0.861 | IoU(0->1)=0.023
+  Q1 vs Q2:
+    Q1:rank_0 vs Q2:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.883 rho=0.873 |  0: r=0.933 rho=0.808 | IoU(0->1)=0.092
+  Q1 vs Q3:
+    Q1:rank_0 vs Q3:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.895 rho=0.947 |  0: r=0.938 rho=0.852 | IoU(0->1)=0.062
+  Q2 vs Q3:
+    Q2:rank_0 vs Q3:rank_0                   n= 120  -2: r=1.000 rho=1.000 | -1: r=0.988 rho=0.922 |  0: r=0.994 rho=0.936 | IoU(0->1)=0.670
+
+[C] Heavy-target-loss questions: prediction (stage-1 Yes-No margin) per run
+  qid 1333 (GT=yes): P1=no (-2.656)  Q0=no (-2.656)  Q1=yes (-0.734)  Q2=yes (-0.750)  Q3=yes (-0.703)
+  qid 2163 (GT=yes): P1=no (-1.938)  Q0=no (-1.938)  Q1=yes (+2.000)  Q2=yes (+1.906)  Q3=yes (+1.781)
+  qid 2253 (GT=yes): P1=no (-1.359)  Q0=no (-1.359)  Q1=yes (+3.094)  Q2=yes (+3.109)  Q3=yes (+3.094)
+  qid 2559 (GT=yes): P1=no (-0.922)  Q0=no (-0.922)  Q1=yes (-0.547)  Q2=yes (+0.578)  Q3=yes (+0.375)

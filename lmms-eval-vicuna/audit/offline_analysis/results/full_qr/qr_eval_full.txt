@@ -1,0 +1,10 @@
+== F1
+questions with QR dumps: 3000
+  -2 -> -1: AUC target>non-target 0.641 (n=660) | same-image cross-question r 0.337 (pairs=7500) | targets: 204/1355 lose any, 4/1355 lose >50%
+  -1 ->  0: AUC target>non-target 0.809 (n=932) | same-image cross-question r 0.266 (pairs=7500) | targets: 273/1355 lose any, 3/1355 lose >50%
+   0 ->  1: AUC target>non-target 0.842 (n=1170) | same-image cross-question r 0.225 (pairs=7500) | targets: 373/1355 lose any, 2/1355 lose >50%
+== F2
+questions with QR dumps: 3000
+  -2 -> -1: AUC target>non-target 0.592 (n=660) | same-image cross-question r 0.404 (pairs=7500) | targets: 281/1355 lose any, 9/1355 lose >50%
+  -1 ->  0: AUC target>non-target 0.808 (n=931) | same-image cross-question r 0.266 (pairs=7500) | targets: 355/1355 lose any, 4/1355 lose >50%
+   0 ->  1: AUC target>non-target 0.837 (n=1170) | same-image cross-question r 0.161 (pairs=7500) | targets: 462/1355 lose any, 4/1355 lose >50%

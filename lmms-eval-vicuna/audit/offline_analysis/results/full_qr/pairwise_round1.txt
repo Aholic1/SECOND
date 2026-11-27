@@ -1,0 +1,12 @@
+
+F1 vs R  (only F1 right / only R right, McNemar p)
+  all                    n=3000  F1  90.47%  R  90.63%    16 /  21   p=0.511
+  GT=yes                 n=1500  F1  85.27%  R  85.27%    15 /  15   p=1
+  GT=no                  n=1500  F1  95.67%  R  96.00%     1 /   6   p=0.125
+  GT=yes, small target   n= 753  F1  85.26%  R  84.73%    14 /  10   p=0.541
+
+F1 vs A1  (only F1 right / only A1 right, McNemar p)
+  all                    n=3000  F1  90.47%  A1  90.47%    11 /  11   p=1
+  GT=yes                 n=1500  F1  85.27%  A1  85.20%    11 /  10   p=1
+  GT=no                  n=1500  F1  95.67%  A1  95.73%     0 /   1   p=1
+  GT=yes, small target   n= 753  F1  85.26%  A1  84.99%     8 /   6   p=0.791

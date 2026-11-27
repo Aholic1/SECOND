@@ -1,0 +1,10 @@
+run                    acc    TP  FN  FP  TN | vs original SECOND: fixed broken | vs C: fixed broken
+C (all tokens + CD)    0.883  52   8   6  54 |            4      1 |         0      0
+P1_all6_1proc_gpu2     0.858  48  12   5  55 |            0      0 |         1      4
+Q0_off_gpu5            0.858  48  12   5  55 |            0      0 |         1      4
+Q1_direct_gpu6         0.892  53   7   6  54 |            5      1 |         1      0
+    newly wrong vs original: ['746']
+Q2_relative_gpu7       0.900  53   7   5  55 |            6      1 |         2      0
+    newly wrong vs original: ['746']
+Q3_relmin1_gpu5        0.883  52   8   6  54 |            4      1 |         0      0
+    newly wrong vs original: ['746']

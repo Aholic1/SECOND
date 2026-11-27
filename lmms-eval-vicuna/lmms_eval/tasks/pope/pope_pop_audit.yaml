@@ -1,7 +1,7 @@
-dataset_path: lmms-lab/POPE
-dataset_name: Full
+dataset_path: parquet
 dataset_kwargs:
-  token: true
+  data_files:
+    popular: /root/pope_popular_789c23.parquet
 task: "pope_pop_audit"
 test_split: popular
 process_docs: !function audit_utils.pope_process_audit_docs
